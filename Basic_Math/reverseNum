@@ -1,0 +1,20 @@
+class Sol:
+ @staticmethod
+ def rev_num(num:int):
+  isNeg = num < 0
+  num = abs(num)
+  rev = 0
+  
+  while num != 0:
+   digit = num % 10
+   rev = rev * 10 + digit
+   num = num // 10
+  if isNeg:
+   print(f"Reversed number: -{rev}")
+  else:
+   print(f"Reversed number: {rev}")
+
+if __name__=="__main__":
+ Sol.rev_num(1234)
+ Sol.rev_num(0)
+ Sol.rev_num(-1234)

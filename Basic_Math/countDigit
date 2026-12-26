@@ -1,0 +1,15 @@
+class Sol:
+ def count_digits(self,num:int) -> int:
+  if num == 0: return 0
+  count = 0
+  num = abs(num)
+  while num != 0:
+   num = num // 10
+   count += 1
+  return count
+
+if __name__ == "__main__":
+ cls = Sol()
+ print(f"Number of digits:{cls.count_digits(1234)}") 
+ print(f"Number of digits:{cls.count_digits(0)}")
+ print(f"Number of digits:{cls.count_digits(-1234)}")

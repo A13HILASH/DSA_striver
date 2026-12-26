@@ -1,0 +1,19 @@
+import sys
+
+class Sol:
+ @staticmethod
+ def divisors(num:int) -> [int]:
+  divs = [1]
+  i = 2
+  while i * i < num:
+   if num % i == 0:
+     if i * i == num:
+       divs.append(i)
+     divs.extend([i, num//i])
+   i += 1
+  return divs
+
+if __name__=="__main__":
+ input = int(sys.argv[1])
+ print(f"Divisors of {input}: {Sol.divisors(input)}")
+

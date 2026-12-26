@@ -1,0 +1,20 @@
+import sys
+from fastpow import Sol as Fastpower
+class Sol:
+ @staticmethod 
+ def armstrong(num:int) -> bool:
+  if num < 0: return False
+  if num == 0: return  True
+  original = num
+  digits = len(str(num))
+  sum = 0
+  while num != 0:
+   digit = num % 10
+   sum = sum + Fastpower.fastpow(digit, digits)
+   num = num // 10
+
+  return sum == original
+
+if __name__=="__main__":
+ input = int(sys.argv[1])
+ print(f"{input} is Armstrong number: {Sol.armstrong(input)}")

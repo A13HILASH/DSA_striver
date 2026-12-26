@@ -1,0 +1,16 @@
+class Sol:
+ @staticmethod
+ def perfect_num(num:int) -> bool:
+  if num < 1: return False
+  sum = 1
+  i = 2
+  while i * i < num:
+   if num % i == 0:
+    if i * i == num:
+     sum += i
+    sum += i + (num//i)
+   i += 1
+  return sum == num
+
+if __name__=="__main__":
+ print(f"Perfect Number:{Sol.perfect_num(9)}")

@@ -1,0 +1,32 @@
+class Sol:
+ @staticmethod
+ def gcd_substract(a:int, b:int) -> int:
+  if a == 0: return b
+  if b == 0: return a
+  if a ==0 and b == 0: return 0
+  a = abs(a)
+  b = abs(b)
+  while a != b:
+    if a > b: a = a - b
+    else: b = b - a
+  return a
+
+ @staticmethod
+ def gcd_modulo(a:int, b:int) -> int:
+  if a == 0: return b
+  if b == 0: return a
+  if a ==0 and b == 0: return 0
+  a = abs(a)
+  b = abs(b)
+  while b != 0:
+     rem = a % b
+     a = b
+     b = rem
+  return a
+
+if __name__=="__main__":
+ print(f"GCD:{Sol.gcd_substract(0,18)}")
+ print(f"GCD:{Sol.gcd_modulo(48,0)}")
+ print(f"GCD:{Sol.gcd_modulo(48,18)}")
+
+
